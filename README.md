@@ -1,11 +1,11 @@
 # Etymon
 
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=FFD43B)
-[![License](https://img.shields.io/github/license/andres-al-campos/Etymon?color=2a8f3a)](LICENSE)
-
 ![Etymon finding the words that connect spring, summer and winter, with the path to each](docs/demo.webp)
 
 Give it cat and lion and it finds the words close to both, with the path it walked to each: lion, leopard, cats. It's for word games, brainstorming, or naming the category a list belongs to. It runs a quick overlap of nearest neighbors and a deeper walk through a graph of word embeddings, then ranks every candidate by its weakest link.
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=FFD43B)
+[![License](https://img.shields.io/github/license/andres-al-campos/Etymon?color=2a8f3a)](LICENSE)
 
 ## Why Etymon
 
