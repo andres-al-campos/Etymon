@@ -26,7 +26,7 @@ from urllib.request import urlretrieve
 # ─── Constants ────────────────────────────────────────────────────────────
 
 # GloVe source
-GLOVE_URL = "https://nlp.stanford.edu/data/glove.6B.zip"
+GLOVE_URL = "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip"
 GLOVE_ZIP = "glove.6B.zip"
 GLOVE_FILE = "glove.6B.300d.txt"
 GLOVE_DIMENSIONS = 300           # dimensionality of word vectors
