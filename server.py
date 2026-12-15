@@ -133,7 +133,7 @@ def main():
     # Auto-downloads GloVe and builds graph if needed
     graph = ensure_graph(graph_path)
 
-    server = HTTPServer(("0.0.0.0", port), SolverHandler)
+    server = HTTPServer(("127.0.0.1", port), SolverHandler)
     print(f"\nEtymon running at http://localhost:{port}")
     print("Press Ctrl+C to stop\n")
 
