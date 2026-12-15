@@ -42,7 +42,7 @@ Give it cat and lion and it finds the words close to both, with the path it walk
 
 - **Computer:** Python 3.10 or later with [uv](https://docs.astral.sh/uv/).
 - **Words:** English, from [GloVe](https://github.com/stanfordnlp/GloVe), a Stanford dataset of how words are used together.
-- **Network:** the server also answers other devices on your network, so stop it on a network you don't trust.
+- **Network:** the server listens on 127.0.0.1 only, so other devices on your network can't reach it.
 
 ## Getting Started
 
