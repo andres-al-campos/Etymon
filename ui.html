@@ -84,6 +84,7 @@
   .input-group { flex: 1; }
 
   .input-label {
+    display: block;
     font-size: 11px;
     font-weight: 500;
     text-transform: uppercase;
@@ -123,6 +124,10 @@
   .tag.target { background: var(--tag-target-bg); color: var(--tag-target-text); }
   .tag.avoid { background: var(--tag-avoid-bg); color: var(--tag-avoid-text); }
 
+  /* Buttons, so the keyboard reaches them; reset to look as the spans they replaced did. */
+  .tag .remove, .neighbor-tag { font: inherit; border: 0; color: inherit; }
+  .tag .remove { background: none; padding: 0; }
+  .tag .remove:focus-visible, .neighbor-tag:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; opacity: 1; }
   .tag .remove {
     cursor: pointer;
     opacity: 0.5;
@@ -408,7 +413,7 @@
   <div class="input-section">
     <div class="input-row">
       <div class="input-group">
-        <div class="input-label">Words to connect</div>
+        <label class="input-label" for="target-input">Words to connect</label>
         <div class="word-input-wrap" id="target-wrap" onclick="document.getElementById('target-input').focus()">
           <input type="text" class="tag-input" id="target-input"
                  placeholder="Type a word and press Enter..."
@@ -416,7 +421,7 @@
         </div>
       </div>
       <div class="input-group">
-        <div class="input-label">Exclude from results</div>
+        <label class="input-label" for="avoid-input">Exclude from results</label>
         <div class="word-input-wrap avoid" id="avoid-wrap" onclick="document.getElementById('avoid-input').focus()">
           <input type="text" class="tag-input" id="avoid-input"
                  placeholder="Optional..."
@@ -426,7 +431,7 @@
     </div>
     <div class="controls">
       <button class="search-btn" id="search-btn" onclick="runSearch()">find connections</button>
-      <span class="status" id="status"></span>
+      <span class="status" id="status" role="status"></span>
     </div>
   </div>
 
@@ -446,7 +451,7 @@
   <div class="explorer-section">
     <div class="explorer-title">word explorer — browse the graph</div>
     <div class="explorer-input-row">
-      <input type="text" class="explorer-input" id="explorer-input"
+      <input type="text" class="explorer-input" id="explorer-input" aria-label="Word to explore"
              placeholder="Type a word to see its neighbors..."
              onkeydown="if(event.key==='Enter')exploreWord()">
       <button class="explorer-btn" onclick="exploreWord()">explore</button>
@@ -487,7 +492,7 @@
     tags[type].forEach((word, i) => {
       const tag = document.createElement('span');
       tag.className = `tag ${type}`;
-      tag.innerHTML = `${word}<span class="remove" onclick="removeTag('${type}', ${i})">×</span>`;
+      tag.innerHTML = `${word}<button type="button" class="remove" aria-label="Remove ${word}" onclick="removeTag('${type}', ${i})">×</button>`;
       wrap.insertBefore(tag, input);
     });
   }
@@ -589,8 +594,8 @@
       document.getElementById('explorer-results').innerHTML =
         '<div class="neighbor-grid">' +
         data.neighbors.map(n =>
-          `<span class="neighbor-tag" onclick="exploreWord('${n.word}')" title="similarity: ${n.score}">` +
-          `${n.word}<span class="neighbor-score">${n.score.toFixed(2)}</span></span>`
+          `<button type="button" class="neighbor-tag" onclick="exploreWord('${n.word}')" title="similarity: ${n.score}">` +
+          `${n.word}<span class="neighbor-score">${n.score.toFixed(2)}</span></button>`
         ).join('') +
         '</div>';
     } catch (err) {
